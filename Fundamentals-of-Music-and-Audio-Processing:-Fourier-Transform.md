@@ -1,4 +1,3 @@
-# Fundamentals of Music and Audio Processing: Fourier Transform
 Author: Ian Wells
 ***
 
@@ -13,7 +12,7 @@ By definition, sound is a longitudinal wave that travels through a medium (gas, 
 
 <img width="400" alt="Screen Shot 2024-02-11 at 5 09 19 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/c881460f-cadb-4f21-8938-3ec8ea301b27">
 
-> Figure 1: Amplitude vs Time Plot for a Sound Wave[?]
+> Figure 1: Amplitude vs Time Plot for a Sound Wave [2]
 
 The frequency of a wave is thought of as the amount of vibrations per second.  Mathematically, the relation between wavelength and frequency is defined by the following equation: `f = 1/T`. Where frequency is the inverse of a period.  
 
@@ -21,7 +20,7 @@ The frequency components of a sound wave determine the pitch of particular noise
 
 <img width="400" alt="Screen Shot 2024-02-11 at 5 20 04 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/ff3a8632-6bd8-4991-b34a-48c4f5f50772">
 
-> Figure 2: List of the 12 western musical notes and their corresponding frequencies (Note: A at 880Hz has the same pitch as A at 440Hz but is an “octave up”) []
+> Figure 2: List of the 12 western musical notes and their corresponding frequencies (Note: A at 880Hz has the same pitch as A at 440Hz but is an “octave up”) [1]
 
 ***
 
@@ -41,7 +40,7 @@ The Fourier transform is a mathematical operation which decomposes a signal into
 
 <img width="300" alt="Screen Shot 2024-02-11 at 5 39 52 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/181fe735-5830-4abb-8092-9510923b3926">
 
-> Figure 3: Mathematical Representation of the Fourier Transform
+> Figure 3: Mathematical Representation of the Fourier Transform [4]
 
 If there is an audio signal x(t) modeled in amplitude vs time, X(f) represents the frequency representation of the same signal. X(f) represents the count of frequencies 'f' present within the signal.
 
@@ -51,7 +50,7 @@ The Fourier transform is a process used for continuous signals. Since audio is s
 
 <img width="300" alt="Screen Shot 2024-02-11 at 5 39 10 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/f09eb128-5f66-49d5-bee6-c3a6af580736">
 
-> Figure 4: Mathematical Representation of the Fast Fourier Transform
+> Figure 4: Mathematical Representation of the Fast Fourier Transform [4]
 
 ***
 
