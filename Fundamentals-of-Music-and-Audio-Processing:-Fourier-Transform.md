@@ -1,6 +1,5 @@
-# Audio Processing and 
-Word Count: 
-
+# Fundamentals of Music and Audio Processing: Fourier Transform
+Author: Ian Wells
 ***
 
 # Introduction
@@ -134,8 +133,81 @@ plt.show()
 #Our Findings Show that we most commonly have recorded G2,A2,F2, and A3 frequencies in our recording.  
 #We can further explore this callibration by recorded single notes to reduce noise. 
 ```
+<img width="671" alt="Screen Shot 2024-02-11 at 6 01 47 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/d6abb354-f3c6-4cb4-9aed-a97bd78ecd7a">
 
+> Figure 6: The above figure is the FFT of the same song, illustrating that lower frequencies are more common.  
+
+EQ or equalization is thought of as a fundamental audio processing tool for adjusting the frequency balance of audio signals.  Low frequencies correspond to bass sounds, with higher frequencies sounding more sharp (like the higher strings of a guitar or a singer hitting a ‘high note’). Adjusting an audio signal’s EQ is the equivalent to applying a low, high, or band pass filter to a signal’s frequency data.  The following python code is an example of using a FFT to create a low pass filter which can adjust the low frequencies present in a song.  
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import soundfile as sf
+import sounddevice as sd
+
+# Load a wave file
+data, fs = sf.read('IPAGIRL.wav')
+
+# Perform Fourier transform
+fft_result = np.fft.fft(data)
+frequencies = np.fft.fftfreq(len(fft_result), 1/fs)
+
+# Define a cutoff frequency for the low-pass filter
+cutoff_frequency = 200  # Adjust this value based on your desired cutoff frequency
+
+# Create a frequency mask for the low-pass filter
+low_pass_mask = (np.abs(frequencies) <= cutoff_frequency)
+
+# Apply the low-pass filter to the FFT result
+fft_result_low_pass = fft_result * low_pass_mask
+
+# Take the inverse Fourier transform and extract the real part
+low_pass_result = np.fft.ifft(fft_result_low_pass).real
+
+# Normalize the audio data to ensure it is within the valid range
+low_pass_result /= np.max(np.abs(low_pass_result))
+
+# Plot the magnitude spectrum (only positive frequencies) for the original signal
+
+plt.subplot(2, 1, 1)
+plt.plot(frequencies, np.abs(fft_result))
+plt.xlabel("Frequency (Hz)")
+plt.ylabel("Magnitude")
+plt.title("FFT of Original Audio Signal")
+
+# Plot the magnitude spectrum for the low-pass filtered signal
+plt.subplot(2, 1, 2)
+plt.plot(frequencies, np.abs(fft_result_low_pass))
+plt.xlabel("Frequency (Hz)")
+plt.ylabel("Magnitude")
+plt.title("FFT of Low-Pass Filtered Audio Signal")
+
+plt.tight_layout()
+plt.show()
+
+# Play the low-pass filtered audio
+sd.play(low_pass_result)
+sd.wait()
+```
+
+<img width="445" alt="Screen Shot 2024-02-11 at 6 03 45 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/cf6bf2ba-80f9-4009-b201-49c7573c608d">
+
+> Figure 7: The above figure illustrates the FFT of the sample song used, with the second plot illustrating the same song having undergone low pass filtration.   
+
+Having the correct mix of frequencies on each instrument in a song is crucial for achieving a balanced and enjoyable sound.  This article aims to explain the basics of sound processing, and how Fourier transforms play a pivotal role in shaping the overall sonic landscape of musical composition.
 
 ***
 
 # Conclusion
+
+Sound is a form of energy that propagates as a longitudinal wave.  In digital form, audio is stored as numerical values representing the amplitude of the sound wave at different points in time. The Fast Fourier Transform (FFT) is a computational algorithm used to efficiently compute the Discrete Fourier Transform (DFT) of a sequence of numbers. Fourier analysis is widely used in sound engineering and music production to analyze and manipulate audio signals in the frequency domain. It enables tasks such as spectral analysis, filtering, equalization, and synthesis, allowing for precise control and enhancement of sound.  Fourier analysis plays a crucial role in understanding, processing, and shaping of sound in various applications.
+
+***
+
+# Links and References
+
+1. https://ptolemy.berkeley.edu/eecs20/week8/scale.html#:~:text=The%20frequencies%20440Hz%20and%20880Hz,12%20notes%20in%20every%20octave
+2. https://www.cs.toronto.edu/~gpenn/csc401/soundASR.pdf
+3. https://www.britannica.com/technology/sound-recording
+4. https://towardsdatascience.com/understanding-audio-data-fourier-transform-fft-spectrogram-and-speech-recognition-a4072d228520#:~:text=Fourier%20Transform%20is%20a%20mathematical%20concept%20that%20can%20decompose%20a,frequency%20present%20in%20the%20signal
+
